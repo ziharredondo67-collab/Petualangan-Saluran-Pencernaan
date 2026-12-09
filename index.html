@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Petualangan Saluran Pencernaan</title>
+<meta name="claude:search" content="Halaman animasi kartun interaktif tentang sistem pencernaan manusia. Klik organ seperti mulut, lambung, hati, usus halus, dan usus besar, lalu organ memperkenalkan diri dan menjelaskan fungsinya. Ada tombol perjalanan makanan dan bacaan suara. Mirip media belajar IPA anak sekolah.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff7ec;--card:#ffffff;--ink:#3b2a20;--mute:#7a6558;--line:#f0dcc4;--accent:#e85d75;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1714;--card:#2a211c;--ink:#f6e8dc;--mute:#bba592;--line:#43352b}}
+:root[data-theme="dark"]{--bg:#1d1714;--card:#2a211c;--ink:#f6e8dc;--mute:#bba592;--line:#43352b}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito","Trebuchet MS",system-ui,sans-serif;line-height:1.5}
+header{text-align:center;padding:18px 14px 4px}
+h1{margin:0;font-size:clamp(1.4rem,4vw,2.1rem)}
+header p{margin:4px 0 0;color:var(--mute)}
+.wrap{display:grid;grid-template-columns:minmax(260px,1fr) minmax(280px,1fr);gap:18px;max-width:980px;margin:0 auto;padding:12px 14px 28px}
+@media (max-width:720px){.wrap{grid-template-columns:1fr}}
+.stage{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:8px;text-align:center}
+svg{width:100%;max-height:78vh;height:auto;display:block;margin:0 auto}
+.organ{cursor:pointer;transform-box:fill-box;transform-origin:center;animation:bob 3.2s ease-in-out infinite;transition:filter .2s}
+.organ:nth-of-type(2n){animation-delay:-.8s}.organ:nth-of-type(3n){animation-delay:-1.6s}
+.organ:hover{filter:brightness(1.12) drop-shadow(0 0 5px #fff8)}
+.organ.on{animation:jump .7s ease 1,glow 1.4s ease-in-out infinite;filter:drop-shadow(0 0 8px #ffd23f)}
+@keyframes bob{50%{transform:translateY(-3px) scale(1.02)}}
+@keyframes jump{30%{transform:scale(1.12,.9)}60%{transform:scale(.95,1.1)}}
+@keyframes glow{50%{filter:drop-shadow(0 0 14px #ffd23f)}}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.on .smile{animation:talk .35s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes talk{to{transform:scaleY(1.9)}}
+.panel{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:2px solid var(--line);border-left:10px solid var(--c,var(--accent));border-radius:22px;padding:16px 18px}
+.card h2{margin:0 0 6px;font-size:1.5rem}
+.bubble{position:relative;background:var(--c,var(--accent));color:#fff;border-radius:18px;padding:10px 14px;font-weight:800;margin-bottom:12px;animation:pop .45s ease}
+.bubble:after{content:"";position:absolute;left:24px;bottom:-9px;border:9px solid transparent;border-top-color:var(--c,var(--accent));border-bottom:0}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.fact{margin-top:10px;background:var(--bg);border-radius:14px;padding:8px 12px;font-size:.95rem}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-weight:800;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 13px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.go{background:var(--accent);border-color:var(--accent);color:#fff}
+.hint{text-align:center;color:var(--mute);padding:26px 10px}
+</style>
+</head>
+<body>
+<header>
+<h1>🍎 Petualangan Saluran Pencernaan</h1>
+<p>Klik organ kartun untuk berkenalan dengannya!</p>
+</header>
+<div class="wrap">
+<div class="stage">
+<svg id="svg" viewBox="0 0 400 560" role="img" aria-label="Kartun saluran pencernaan manusia">
+<rect x="95" y="128" width="210" height="420" rx="90" fill="#ffe2c4" stroke="#f2c49b" stroke-width="3"/>
+<circle cx="200" cy="72" r="52" fill="#ffd9b8" stroke="#f2c49b" stroke-width="3"/>
+<circle cx="182" cy="52" r="5" fill="#3b2a20"/><circle cx="218" cy="52" r="5" fill="#3b2a20"/>
+<path d="M150 40 Q200 0 250 40 Q200 22 150 40Z" fill="#5a3a26"/>
+
+<g class="organ" id="hati" data-face="140,252,1"><path d="M106 238 C110 218 172 216 188 236 C194 264 152 288 118 278 C100 270 102 252 106 238Z" fill="#a8553a" stroke="#7d3b27" stroke-width="3"/></g>
+<g class="organ" id="pankreas" data-face="205,325,.7"><ellipse cx="205" cy="325" rx="58" ry="14" fill="#f4c542" stroke="#c99a1c" stroke-width="3" transform="rotate(-6 205 325)"/></g>
+<g class="organ" id="besar" data-face="135,420,.8"><path d="M135 480 L135 358 Q135 345 148 345 L252 345 Q265 345 265 358 L265 478" fill="none" stroke="#d9a066" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="organ" id="halus" data-face="200,405,.8"><path d="M180 366 H225 C240 366 240 386 225 386 H175 C160 386 160 406 175 406 H225 C240 406 240 426 225 426 H175 C160 426 160 446 175 446 H225 C240 446 240 464 225 464 H190" fill="none" stroke="#f28b82" stroke-width="20" stroke-linecap="round"/></g>
+<g class="organ" id="kerongkongan" data-face="200,172,.8"><path d="M200 118 L200 236" stroke="#ee7b8c" stroke-width="22" stroke-linecap="round"/></g>
+<g class="organ" id="lambung" data-face="214,272,1.1"><path d="M190 232 C146 240 150 304 202 308 C254 312 280 282 264 254 C256 240 228 246 218 236Z" fill="#f6a5a0" stroke="#d4686a" stroke-width="3"/></g>
+<g class="organ" id="mulut"><ellipse cx="200" cy="92" rx="28" ry="13" fill="#e85d75" stroke="#b83a52" stroke-width="2"/><rect x="184" y="82" width="32" height="7" rx="3" fill="#fff"/><ellipse cx="200" cy="99" rx="12" ry="5" fill="#ff9aa9"/></g>
+<g class="organ" id="rektum" data-face="236,503,.7"><path d="M265 470 C265 502 236 512 204 516" fill="none" stroke="#b5764a" stroke-width="22" stroke-linecap="round"/><circle cx="200" cy="520" r="13" fill="#8a5a3a" stroke="#6b4228" stroke-width="2"/></g>
+<text id="food" font-size="22" text-anchor="middle" dominant-baseline="central" style="display:none">🍪</text>
+</svg>
+<div class="row" style="justify-content:center;padding:6px"><button class="go" id="tour">▶ Jalankan makanan</button></div>
+</div>
+<div class="panel">
+<div class="row" id="chips"></div>
+<div class="card" id="info"><div class="hint">👆 Klik salah satu organ, atau tekan tombol perjalanan makanan, dan dengarkan dia bercerita.</div></div>
+</div>
+</div>
+<script>
+var D={
+mulut:{n:"Mulut",c:"#e85d75",s:"Halo, aku Mulut! Akulah pintu gerbang makananmu!",t:"Di sini pencernaan dimulai. Gigiku mengunyah makanan menjadi halus (pencernaan mekanik), sedangkan air liur dari kelenjar ludah mengandung enzim amilase yang mulai memecah zat tepung menjadi gula sederhana. Lidahku membentuk makanan menjadi gumpalan lunak lalu mendorongnya ke tenggorokan.",f:"Dalam sehari, kita menghasilkan sekitar 1 sampai 1,5 liter air liur."},
+kerongkongan:{n:"Kerongkongan",c:"#ee7b8c",s:"Hai, aku Kerongkongan, perosot makananmu!",t:"Panjangku sekitar 25 cm. Aku tidak mencerna makanan, tugasku mengantarkannya ke lambung lewat gerakan meremas berurutan yang disebut gerak peristaltik. Karena itu makanan tetap sampai ke lambung walaupun kamu makan sambil berbaring.",f:"Saat menelan, katup kecil bernama epiglotis menutup saluran napas supaya makanan tidak tersedak."},
+lambung:{n:"Lambung",c:"#e8807c",s:"Grrr... aku Lambung, si pengaduk perkasa!",t:"Aku mengaduk makanan dan mencampurnya dengan asam klorida (HCl) serta enzim pepsin yang memecah protein. Makanan berubah menjadi bubur yang disebut kimus. Dinding dalamku dilapisi lendir agar tidak ikut tercerna oleh asam. Makanan tinggal di sini sekitar 2 sampai 4 jam.",f:"Asam lambung sangat kuat, tingkat keasamannya sekitar pH 1 sampai 3."},
+hati:{n:"Hati",c:"#a8553a",s:"Halo, aku Hati, kelenjar terbesar di tubuhmu!",t:"Aku membuat cairan empedu yang membantu menguraikan lemak menjadi butiran kecil. Empedu disimpan di kantong empedu lalu dialirkan ke usus halus. Aku juga menyimpan cadangan gula, menyaring racun, dan mengolah zat gizi yang diserap usus.",f:"Berat hati orang dewasa sekitar 1,5 kg."},
+pankreas:{n:"Pankreas",c:"#d9a41a",s:"Hai hai, aku Pankreas, si koki enzim!",t:"Aku mengirim getah pankreas berisi enzim amilase, lipase, dan tripsin ke usus dua belas jari untuk memecah karbohidrat, lemak, dan protein. Aku juga menghasilkan bikarbonat untuk menetralkan asam dari lambung, serta hormon insulin yang mengatur kadar gula darah.",f:"Pankreas punya dua tugas besar: pencernaan dan pengaturan gula darah."},
+halus:{n:"Usus Halus",c:"#e86f66",s:"Wah, kamu ketemu aku, Usus Halus si panjang berliku!",t:"Panjangku sekitar 6 sampai 7 meter, terdiri dari usus dua belas jari, usus kosong, dan usus penyerapan. Dindingku punya jutaan tonjolan kecil bernama vili yang menyerap sari makanan seperti gula, asam amino, asam lemak, vitamin, dan mineral ke dalam darah.",f:"Hampir semua penyerapan zat gizi terjadi di aku, bukan di lambung."},
+besar:{n:"Usus Besar",c:"#c98a4a",s:"Halo, aku Usus Besar, si penyerap air!",t:"Panjangku sekitar 1,5 meter. Aku menyerap air dan mineral dari sisa makanan sehingga berubah menjadi padat. Di dalamku hidup bakteri baik yang membantu membusukkan sisa serat dan membuat vitamin K. Sisa yang padat itu disebut feses.",f:"Makan sayur, buah, dan banyak minum air putih membuat aku bekerja dengan lancar."},
+rektum:{n:"Rektum dan Anus",c:"#8a5a3a",s:"Hai, kami penjaga pintu terakhir: Rektum dan Anus!",t:"Rektum menampung feses sementara. Ketika sudah penuh, kamu akan merasa ingin buang air besar. Otot lingkar bernama sfingter pada anus mengatur kapan feses boleh keluar. Inilah akhir perjalanan makanan.",f:"Perjalanan makanan dari mulut sampai keluar bisa memakan waktu sekitar 1 sampai 3 hari."}
+};
+var order=["mulut","kerongkongan","lambung","hati","pankreas","halus","besar","rektum"];
+var info=document.getElementById("info"),food=document.getElementById("food"),raf=0,cur=null;
+document.querySelectorAll(".organ").forEach(function(g){
+ var f=g.dataset.face;
+ if(f){var p=f.split(",");g.insertAdjacentHTML("beforeend",'<g transform="translate('+p[0]+' '+p[1]+') scale('+p[2]+')"><circle cx="-12" cy="2" r="4" fill="#ff7a8a" opacity=".5"/><circle cx="12" cy="2" r="4" fill="#ff7a8a" opacity=".5"/><g class="eye"><circle cx="-7" cy="-4" r="5" fill="#fff"/><circle cx="-6" cy="-4" r="2.5" fill="#222"/></g><g class="eye"><circle cx="7" cy="-4" r="5" fill="#fff"/><circle cx="8" cy="-4" r="2.5" fill="#222"/></g><path class="smile" d="M-5 5 Q0 11 5 5" stroke="#5a2330" stroke-width="2" fill="#5a2330" stroke-linecap="round"/></g>');}
+ g.addEventListener("click",function(){stop();show(g.id)});
+});
+var chips=document.getElementById("chips");
+order.forEach(function(id){var b=document.createElement("button");b.textContent=D[id].n;b.onclick=function(){stop();show(id)};chips.appendChild(b)});
+function show(id){
+ cur=id;var d=D[id];
+ document.querySelectorAll(".organ").forEach(function(g){g.classList.toggle("on",g.id===id)});
+ info.style.setProperty("--c",d.c);
+ info.innerHTML='<div class="bubble">'+d.s+'</div><h2>'+d.n+'</h2><p>'+d.t+'</p><div class="fact">💡 '+d.f+'</div><div class="row" style="margin-top:12px"><button id="say">🔊 Dengarkan</button></div>';
+ document.getElementById("say").onclick=function(){speak(d.s+" "+d.t)};
+}
+function speak(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="id-ID";u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+function stop(){cancelAnimationFrame(raf);food.style.display="none";try{speechSynthesis.cancel()}catch(e){}}
+var path=document.createElementNS("http://www.w3.org/2000/svg","path");
+path.setAttribute("d","M200 72 L200 232 C198 262 215 275 215 282 C215 312 195 340 190 366 L225 366 C240 366 240 386 225 386 L175 386 C160 386 160 406 175 406 L225 406 C240 406 240 426 225 426 L175 426 C160 426 160 446 175 446 L225 446 L190 464 L135 478 L135 345 L265 345 L265 478 C265 502 236 512 200 520");
+var stops=[[0,"mulut"],[.1,"kerongkongan"],[.22,"lambung"],[.4,"halus"],[.72,"besar"],[.94,"rektum"]];
+document.getElementById("tour").onclick=function(){
+ stop();var L=path.getTotalLength(),t0=performance.now(),T=18000,i=0;food.style.display="";
+ (function step(now){
+  var p=Math.min((now-t0)/T,1),pt=path.getPointAtLength(p*L);
+  food.setAttribute("transform","translate("+pt.x+","+pt.y+")");
+  while(i<stops.length&&p>=stops[i][0]){show(stops[i][1]);i++}
+  if(p<1)raf=requestAnimationFrame(step);else food.style.display="none";
+ })(t0);
+};
+</script>
+</body>
+</html>
